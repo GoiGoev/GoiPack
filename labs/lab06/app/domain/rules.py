@@ -36,18 +36,68 @@ class DailyLimit(LimitRule):
 
 
 class ContactlessLimit(LimitRule):
+
+    # ИЗМЕНЕНО: реализована проверка бесконтактной оплаты
     def check(self, context: LimitCheckContext) -> CheckResult:
-        raise NotImplementedError("ЛР6: ограничить бесконтактную операцию")
+
+        # Проверяем совпадение валют
+        context.amount.same_currency(self.maximum)
+
+        # Если оплата не бесконтактная, ограничение не применяется
+        if not context.contactless:
+            return CheckResult(True)
+
+        # Проверяем максимальную сумму бесконтактной покупки
+        if context.amount.amount > self.maximum.amount:
+            return CheckResult(False, "CONTACTLESS_LIMIT_EXCEEDED")
+
+        return CheckResult(True)
 
 
 class MonthlyLimit(LimitRule):
-    def check(self, context):
-        raise NotImplementedError("ЛР6: реализуйте MonthlyLimit.check по TASK.md")
+
+    # ДОБАВЛЕНО: бонусная проверка месячного лимита
+    def check(self, context: LimitCheckContext) -> CheckResult:
+
+        context.amount.same_currency(self.maximum)
+
+        # Рассчитываем месячные расходы после покупки
+        if context.projected_month().amount > self.maximum.amount:
+            return CheckResult(False, "MONTHLY_LIMIT_EXCEEDED")
+
+        return CheckResult(True)
 
 
 class AmountRangeLimit(LimitRule):
-    def __init__(self, minimum, maximum):
-        raise NotImplementedError("ЛР6: реализуйте AmountRangeLimit.__init__ по TASK.md")
 
-    def check(self, context):
-        raise NotImplementedError("ЛР6: реализуйте AmountRangeLimit.check по TASK.md")
+    # ИЗМЕНЕНО: добавлен конструктор диапазона суммы
+    def __init__(self, minimum: Money, maximum: Money):
+
+        if not isinstance(minimum, Money) or not isinstance(maximum, Money):
+            raise DomainError("INVALID_CONFIG")
+
+        # Проверяем совпадение валют
+        minimum.same_currency(maximum)
+
+        # Проверяем правильность диапазона
+        if minimum.amount > maximum.amount:
+            raise DomainError("INVALID_CONFIG")
+
+        self._minimum = minimum
+
+        # Максимум сохраняем через родительский класс
+        super().__init__(maximum)
+
+    # ИЗМЕНЕНО: проверяем попадание покупки в диапазон
+    def check(self, context: LimitCheckContext) -> CheckResult:
+
+        context.amount.same_currency(self._minimum)
+        context.amount.same_currency(self.maximum)
+
+        if (
+            context.amount.amount < self._minimum.amount
+            or context.amount.amount > self.maximum.amount
+        ):
+            return CheckResult(False, "AMOUNT_OUTSIDE_RANGE")
+
+        return CheckResult(True)
