@@ -1,0 +1,37 @@
+{
+  "course": "unipay-oop",
+  "files": {
+    ".github/workflows/lab06.yml": "78b62076815fc40541e592e163fd0f6240d466f048346757a1243ccb698592e4",
+    "labs/lab06/REFERENCE.md": "65c14d72f9bc4cb4e648bfc8fc89faa9a3b6f4d85a5d3e57582fb488468a3ae5",
+    "labs/lab06/STARTER-STATE.md": "25d513d22be6443ee098575b63797d141c560121f84aefc40e89a4be0e627b32",
+    "labs/lab06/TASK.md": "08bd673753061c5d0d93ffa66d6754442777b7d9418b9eea4b72789da7afa7a9",
+    "labs/lab06/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labs/lab06/app/api.py": "c924bd63368a6c5560be60f1058afa3a626a422aa26782f9268585a922eb65ed",
+    "labs/lab06/app/domain/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labs/lab06/app/domain/limits.py": "3190c950e4a0d1971cf4c48a9e852a53db13a107cab56c57ab24ec7e138d5e7d",
+    "labs/lab06/app/domain/rules.py": "dba016f28ace3d93dc88fe0c54f633554f7876350b9a9ec4d0e82059bffb213f",
+    "labs/lab06/app/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labs/lab06/app/services/assembly.py": "fdc943f7b404ff9621ef16c966372ea950386b08aecd7ecfcd94371ea04fdd34",
+    "labs/lab06/app/services/limits_service.py": "6039adcb88e3040d55ce5356b8ef58c1654e4a4a91787e66f009bafdb8f00ff2",
+    "labs/lab06/app/support/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labs/lab06/app/support/errors.py": "ce3b7a67a344a59c282e6dce34f178dd047466712697eaa8dbd9cace93fabaf3",
+    "labs/lab06/app/support/types.py": "d7856832597493c3ffc8f72725bd4851256742ccc7e73bde53ad86c210375c2a",
+    "labs/lab06/bonus_tests/test_bonus.py": "1d09059833429fc2d4e2a7291f0986ad4aa0f67d84f2b6234a7a69cf244bd48e",
+    "labs/lab06/conftest.py": "155c516061e0bfbe0f30e4215d6098c203a0fa0f7201afd88fe9de9b1459bddc",
+    "labs/lab06/protected-files.json": "f1166f17c0a230affa5eaaf030d7eb9593e71259d419a33e5d73d0d5765f8c7c",
+    "labs/lab06/pytest.ini": "0a7768bbb53a890047c800347d2a817bbcc0294dfa4f48b8457954b5d75a6f5a",
+    "labs/lab06/tests/test_contract.py": "2804a3428661dc5ba60ec37909e87d83b204bff4e2e2a7a5d5b9e75e6656f253",
+    "labs/lab06/tests/test_progression.py": "a0b4de04555fc0752c6d9d45601bcf76a60c002a61937fd0b2b2a2a1d741c142",
+    "labs/lab06/tests/test_review_contract.py": "69579c62cdc9d025c490650528ccf781b0bca6d72156b6789f436dc7e4dc26d9"
+  },
+  "format": 1,
+  "lab": 6,
+  "runtime_sha256": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    "check.py": "13d78e782ae8486fd09b71adb8fe2d57b9555c17333cbaa233b2ebc504dfaa3a",
+    "requirements.txt": "693d97bdd0fb5283060c3efadf25a90d0c3b59be09b25fac59f5f1c68a1f993b"
+  },
+  "source_commit": "b11440942dd066bd4130f8045b034095a611dcfe",
+  "source_tree": "6fe5d9b704d98dba3c4698ae79d87ff84d123db1",
+  "variant": "limits"
+}
